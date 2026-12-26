@@ -25,6 +25,7 @@ type Style struct {
 	GridColumn          string
 	GridRow             string
 	GridAutoFlow        string
+	Order               string
 
 	Width     string
 	Height    string
@@ -61,6 +62,8 @@ type Style struct {
 	PaddingLeft     string
 
 	Bg                 string
+	BackgroundImage    string
+	BackgroundRepeat   string
 	BackgroundSize     string
 	BackgroundPosition string
 	Color              string
@@ -96,6 +99,7 @@ type Style struct {
 	Perspective        string
 	BackfaceVisibility string
 	Transition         string
+	TransitionBehavior string
 	Animation          string
 	AnimationTimeline  string
 	AnimationRange     string
@@ -124,6 +128,11 @@ type Style struct {
 	WebkitMaskImage     string
 	StrokeDasharray     string
 	StrokeDashoffset    string
+
+	ScrollbarWidth  string
+	ScrollbarColor  string
+	ScrollbarGutter string
+	InterpolateSize string
 
 	ContainerType string
 	ContainerName string
@@ -224,6 +233,7 @@ func (s *Style) appendCSS(dst []byte) []byte {
 	writeProp("grid-column", s.GridColumn)
 	writeProp("grid-row", s.GridRow)
 	writeProp("grid-auto-flow", s.GridAutoFlow)
+	writeProp("order", s.Order)
 
 	writeProp("width", s.Width)
 	writeProp("height", s.Height)
@@ -259,6 +269,8 @@ func (s *Style) appendCSS(dst []byte) []byte {
 	writeProp("padding-left", s.PaddingLeft)
 
 	writeProp("background", s.Bg)
+	writeProp("background-image", s.BackgroundImage)
+	writeProp("background-repeat", s.BackgroundRepeat)
 	writeProp("background-size", s.BackgroundSize)
 	writeProp("background-position", s.BackgroundPosition)
 	writeProp("color", s.Color)
@@ -294,6 +306,7 @@ func (s *Style) appendCSS(dst []byte) []byte {
 	writeProp("perspective", s.Perspective)
 	writeProp("backface-visibility", s.BackfaceVisibility)
 	writeProp("transition", s.Transition)
+	writeProp("transition-behavior", s.TransitionBehavior)
 	writeProp("animation", s.Animation)
 	writeProp("animation-timeline", s.AnimationTimeline)
 	writeProp("animation-range", s.AnimationRange)
@@ -322,6 +335,12 @@ func (s *Style) appendCSS(dst []byte) []byte {
 	writeProp("-webkit-mask-image", s.WebkitMaskImage)
 	writeProp("stroke-dasharray", s.StrokeDasharray)
 	writeProp("stroke-dashoffset", s.StrokeDashoffset)
+
+	writeProp("scrollbar-width", s.ScrollbarWidth)
+	writeProp("scrollbar-color", s.ScrollbarColor)
+	writeProp("scrollbar-gutter", s.ScrollbarGutter)
+	writeProp("interpolate-size", s.InterpolateSize)
+
 	writeProp("container-type", s.ContainerType)
 	writeProp("container-name", s.ContainerName)
 
